@@ -44,4 +44,3 @@ class BudgetStore:
         for cat, amt in sorted(by_cat.items()):
             lines.append(f"{cat},{amt:.2f}")
         return "\n".join(lines)
-
