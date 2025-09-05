@@ -12,7 +12,7 @@ def get_store(data_dir: Path) -> BudgetStore:
 
 def main():
     parser = argparse.ArgumentParser(prog="budget", description="BudgetBuddy CLI")
-    parser.add_argument("command", choices=["add", "summary", "list"], help="Action to perform")
+    parser.add_argument("command", choices=["add", "summary", "list", "export"], help="Action to perform")
     parser.add_argument("--amount", type=float)
     parser.add_argument("--category", type=str)
     parser.add_argument("--note", type=str, default="")
@@ -34,8 +34,13 @@ def main():
             print(e.to_row())
     elif args.command == "summary":
         print(store.summary(month=args.month))
+    elif args.command == "export":
+        from budgetbuddy.export import export_json
+        out = args.data_dir / "export.json"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        export_json(store, out)
+        print("wrote", out)
 
 
 if __name__ == "__main__":
     main()
-
